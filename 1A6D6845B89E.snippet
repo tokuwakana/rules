@@ -1,0 +1,13 @@
+[hostname]
+# 只有在主机名列表里的域名，重写规则才会生效
+hostname = msmp.abchina.com.cn, easy-login.10099.com.cn, id6.me, open.e.189.cn
+
+[rewrite_local]
+# 拦截农行相关请求 (对应原脚本的 REJECT)
+^https?:\/\/msmp\.abchina\.com\.cn/ url reject
+
+# 针对一键登录等需要真实 IP 的域名，虽然重写不能改 DNS，
+# 但你可以通过设置 reject 来强制让某些走错路径的验证请求失效，
+# 从而迫使 App 回退到短信验证（这是一种变通做法）
+# ^https?:\/\/(id6\.me|open\.e\.189\.cn) url reject
+
